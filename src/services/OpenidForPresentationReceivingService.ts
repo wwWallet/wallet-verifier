@@ -25,10 +25,8 @@ import { flowId } from '../util/flowId';
 
 const log = logger.child({ module: 'OpenID4VP' });
 
-const privateKeyPem = fs
-	.readFileSync(path.join(__dirname, '../../../keys/pem.key'), 'utf-8')
-	.toString();
-const leafCert = fs.readFileSync(path.join(__dirname, '../../../keys/pem.crt'), 'utf-8').toString();
+const privateKeyPem = fs.readFileSync(path.join(process.cwd(), 'keys/pem.key'), 'utf-8').toString();
+const leafCert = fs.readFileSync(path.join(process.cwd(), 'keys/pem.crt'), 'utf-8').toString();
 
 const x5c = [pemToBase64(leafCert)];
 

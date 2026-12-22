@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
-dotenv.config();
+dotenv.config({ quiet: true });
 
 const ROOT_CA_PATH = path.resolve(process.cwd(), './keys/ca.crt');
 const rootCa = fs.readFileSync(ROOT_CA_PATH, 'utf8');

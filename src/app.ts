@@ -35,14 +35,13 @@ async function main() {
 
 	app.use(
 		'/images',
-		express.static(path.join(__dirname, '../../public/images'), {
+		express.static(path.join(process.cwd(), 'public/images'), {
 			maxAge: '30d',
 			immutable: true,
 		}),
 	);
 
-	// __dirname is "/path/to/dist/src"
-	app.use(express.static(path.join(__dirname, '../../public')));
+	app.use(express.static(path.join(process.cwd(), 'public')));
 
 	app.use(cookieParser());
 	app.use(
@@ -60,9 +59,7 @@ async function main() {
 
 	app.set('view engine', 'pug');
 
-	// __dirname is "/path/to/dist/src"
-	// public is located at "/path/to/dist/src"
-	app.set('views', path.join(__dirname, '../../views'));
+	app.set('views', path.join(process.cwd(), 'views'));
 
 	// Instantiate dependencies
 	const verifierConfigurationService = new VerifierConfigurationService();
